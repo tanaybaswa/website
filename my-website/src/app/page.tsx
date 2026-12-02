@@ -34,7 +34,7 @@ export default function Home() {
               </Link>
             </p>
             <p className="text-base text-[#212121] font-light leading-relaxed tracking-wide">
-              I&apos;m Co-Founder at{" "}
+              I&apos;m Co-Founder and CTO at{" "}
               <a
                 href="https://vizco.co"
                 target="_blank"
