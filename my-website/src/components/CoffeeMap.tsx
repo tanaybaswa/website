@@ -358,7 +358,8 @@ function popupContent(spot: PinnedSpot): HTMLElement {
     add("p", spot.name, nameClass);
   }
 
-  add("p", `${formatPlace(spot)} · ${formatVisit(spot)}`, "text-xs font-light text-[#212121]/60");
+  const meta = [formatPlace(spot), formatVisit(spot)].filter(Boolean).join(" · ");
+  add("p", meta, "text-xs font-light text-[#212121]/60");
   if (spot.order) add("p", spot.order, "pt-1 text-sm font-light text-[#212121]");
   if (spot.note) add("p", spot.note, "text-sm font-light leading-relaxed text-[#212121]/80");
 

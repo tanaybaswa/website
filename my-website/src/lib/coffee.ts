@@ -2,6 +2,8 @@ import type { CoffeeSpot } from "@/data/coffee";
 
 export type PinnedSpot = CoffeeSpot & { id: string };
 
+export type CityGroup = { city: string; country: string; spots: PinnedSpot[] };
+
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
@@ -16,45 +18,54 @@ function slugify(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-/** Gives each spot a stable id and sorts newest first. */
+/** Dated spots first, newest first; then undated ones by name. */
+function compareSpots(a: CoffeeSpot, b: CoffeeSpot): number {
+  if (a.year && b.year) return b.year - a.year || (b.month ?? 0) - (a.month ?? 0);
+  if (a.year || b.year) return a.year ? -1 : 1;
+  return (
+    a.name.localeCompare(b.name) ||
+    (a.neighborhood ?? "").localeCompare(b.neighborhood ?? "")
+  );
+}
+
+/** Gives each spot a stable id and sorts them. */
 export function pinSpots(spots: CoffeeSpot[]): PinnedSpot[] {
   const seen = new Map<string, number>();
 
   return spots
     .map((spot) => {
-      const base = slugify(`${spot.name}-${spot.city}`) || "spot";
+      const base = slugify([spot.name, spot.neighborhood, spot.city].filter(Boolean).join("-")) || "spot";
       const count = seen.get(base) ?? 0;
       seen.set(base, count + 1);
       return { ...spot, id: count === 0 ? base : `${base}-${count + 1}` };
     })
-    .sort((a, b) => b.year - a.year || (b.month ?? 0) - (a.month ?? 0));
+    .sort(compareSpots);
 }
 
-/** Groups already sorted spots by year, keeping their order. */
-export function groupByYear(spots: PinnedSpot[]): { year: number; spots: PinnedSpot[] }[] {
-  const groups: { year: number; spots: PinnedSpot[] }[] = [];
+/** Groups sorted spots by city, keeping their order; cities with the most spots come first. */
+export function groupByCity(spots: PinnedSpot[]): CityGroup[] {
+  const groups = new Map<string, CityGroup>();
   for (const spot of spots) {
-    const last = groups[groups.length - 1];
-    if (last && last.year === spot.year) {
-      last.spots.push(spot);
-    } else {
-      groups.push({ year: spot.year, spots: [spot] });
-    }
+    const key = `${spot.city}|${spot.country}`;
+    const group = groups.get(key) ?? { city: spot.city, country: spot.country, spots: [] };
+    group.spots.push(spot);
+    groups.set(key, group);
   }
-  return groups;
+  return [...groups.values()].sort(
+    (a, b) => b.spots.length - a.spots.length || a.city.localeCompare(b.city),
+  );
 }
 
-export function monthName(month?: number): string | undefined {
-  return month ? MONTHS[month - 1] : undefined;
-}
-
-export function formatVisit(spot: Pick<CoffeeSpot, "year" | "month">): string {
-  const month = monthName(spot.month);
+/** e.g. "March 2025", "2025", or undefined when there's no date */
+export function formatVisit(spot: Pick<CoffeeSpot, "year" | "month">): string | undefined {
+  if (!spot.year) return undefined;
+  const month = spot.month ? MONTHS[spot.month - 1] : undefined;
   return month ? `${month} ${spot.year}` : `${spot.year}`;
 }
 
-export function formatPlace(spot: Pick<CoffeeSpot, "city" | "country">): string {
-  return `${spot.city}, ${spot.country}`;
+/** e.g. "North Beach, San Francisco" */
+export function formatPlace(spot: Pick<CoffeeSpot, "neighborhood" | "city">): string {
+  return [spot.neighborhood, spot.city].filter(Boolean).join(", ");
 }
 
 function plural(count: number, word: string): string {

@@ -1,6 +1,8 @@
 export type CoffeeSpot = {
   /** Name of the cafe or roaster */
   name: string;
+  /** e.g. "North Beach"; also tells apart two branches in one city */
+  neighborhood?: string;
   city: string;
   country: string;
   /**
@@ -9,8 +11,8 @@ export type CoffeeSpot = {
    */
   lat: number;
   lng: number;
-  /** When I first had coffee here */
-  year: number;
+  /** When I first had coffee here, if I remember */
+  year?: number;
   month?: number;
   /** What I ordered, e.g. "Espresso" or "Cortado" */
   order?: string;
@@ -22,6 +24,24 @@ export type CoffeeSpot = {
 
 /**
  * Every place I've had good coffee and enjoyed it. Order doesn't matter;
- * the page sorts by date, newest first.
+ * the page groups spots by city, with dated ones first, newest first.
  */
-export const coffeeSpots: CoffeeSpot[] = [];
+export const coffeeSpots: CoffeeSpot[] = [
+  // San Francisco
+  { name: "Blue Bottle Coffee", neighborhood: "North Beach", city: "San Francisco", country: "United States", lat: 37.797378, lng: -122.403854 },
+  { name: "Blue Bottle Coffee", neighborhood: "Downtown", city: "San Francisco", country: "United States", lat: 37.789741, lng: -122.403702 },
+  { name: "Caffè Greco", neighborhood: "North Beach", city: "San Francisco", country: "United States", lat: 37.798963, lng: -122.408495 },
+  { name: "Caffe Trieste", neighborhood: "North Beach", city: "San Francisco", country: "United States", lat: 37.798673, lng: -122.407296 },
+  { name: "Réveille Coffee Co.", neighborhood: "North Beach", city: "San Francisco", country: "United States", lat: 37.797246, lng: -122.405534 },
+  { name: "Telescope Coffee", neighborhood: "SoMa", city: "San Francisco", country: "United States", lat: 37.778088, lng: -122.404816 },
+  { name: "Sightglass Coffee", neighborhood: "SoMa", city: "San Francisco", country: "United States", lat: 37.777034, lng: -122.40844 },
+  { name: "Starbucks", neighborhood: "Financial District", city: "San Francisco", country: "United States", lat: 37.79463, lng: -122.402901, note: "Next to the Transamerica Pyramid." },
+  { name: "The Coffee Movement", neighborhood: "Nob Hill", city: "San Francisco", country: "United States", lat: 37.794754, lng: -122.410302 },
+  { name: "Side Characters Coffee", neighborhood: "Russian Hill", city: "San Francisco", country: "United States", lat: 37.797172, lng: -122.42179 },
+
+  // Boston area
+  { name: "Intelligentsia Coffee", city: "Watertown", country: "United States", lat: 42.374568, lng: -71.151005 },
+  { name: "Starbucks", neighborhood: "Arsenal Yards", city: "Watertown", country: "United States", lat: 42.361991, lng: -71.158549 },
+  { name: "Diesel Cafe", neighborhood: "Davis Square", city: "Somerville", country: "United States", lat: 42.395713, lng: -71.121962 },
+  { name: "Flour Bakery + Cafe", neighborhood: "Harvard Square", city: "Cambridge", country: "United States", lat: 42.373119, lng: -71.122669 },
+];

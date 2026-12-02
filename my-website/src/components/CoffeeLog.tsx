@@ -7,7 +7,7 @@ import React, { useMemo, useRef, useState } from "react";
 import CoffeeMap from "@/components/CoffeeMap";
 
 /** Utils */
-import { formatPlace, groupByYear, monthName, type PinnedSpot } from "@/lib/coffee";
+import { formatVisit, groupByCity, type PinnedSpot } from "@/lib/coffee";
 
 /** Fonts */
 import { GeistPixelLine } from "geist/font/pixel";
@@ -16,7 +16,7 @@ import { GeistPixelLine } from "geist/font/pixel";
 export default function CoffeeLog({ spots }: { spots: PinnedSpot[] }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const mapWrapperRef = useRef<HTMLDivElement>(null);
-  const years = useMemo(() => groupByYear(spots), [spots]);
+  const cities = useMemo(() => groupByCity(spots), [spots]);
 
   const selectFromList = (id: string) => {
     setSelectedId((current) => (current === id ? null : id));
@@ -35,21 +35,23 @@ export default function CoffeeLog({ spots }: { spots: PinnedSpot[] }) {
         <CoffeeMap spots={spots} selectedId={selectedId} onSelect={setSelectedId} />
       </div>
 
-      {years.length === 0 ? (
+      {cities.length === 0 ? (
         <p className="text-base text-[#212121]/60 font-light leading-relaxed tracking-wide">
           No spots pinned yet.
         </p>
       ) : (
         <div className="space-y-12">
-          {years.map(({ year, spots: yearSpots }) => (
-            <section key={year} className="space-y-2">
+          {cities.map(({ city, country, spots: citySpots }) => (
+            <section key={`${city}|${country}`} className="space-y-2">
               <h2 className="text-xs uppercase tracking-[0.2em] text-[#212121]/40 font-light border-b border-[#212121]/10 pb-3">
-                {year}
+                {city}
               </h2>
 
               <ul>
-                {yearSpots.map((spot) => {
+                {citySpots.map((spot) => {
                   const active = spot.id === selectedId;
+                  const visit = formatVisit(spot);
+                  const details = [spot.neighborhood, spot.order].filter(Boolean).join(" · ");
                   return (
                     <li key={spot.id}>
                       <button
@@ -71,16 +73,17 @@ export default function CoffeeLog({ spots }: { spots: PinnedSpot[] }) {
                             >
                               {spot.name}
                             </span>
-                            {spot.month && (
+                            {visit && (
                               <span className="shrink-0 text-sm font-light text-[#212121]/50">
-                                {monthName(spot.month)}
+                                {visit}
                               </span>
                             )}
                           </span>
-                          <span className="block text-sm font-light text-[#212121]/60">
-                            {formatPlace(spot)}
-                            {spot.order && ` · ${spot.order}`}
-                          </span>
+                          {details && (
+                            <span className="block text-sm font-light text-[#212121]/60">
+                              {details}
+                            </span>
+                          )}
                           {spot.note && (
                             <span className="block pt-1 text-base font-light leading-relaxed tracking-wide text-[#212121]">
                               {spot.note}
