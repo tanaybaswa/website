@@ -18,6 +18,7 @@ const RightNavBar = () => {
     { href: "/blog", label: "Blog", enabled: features.blog },
     { href: "/research", label: "Research", enabled: true },
     { href: "/resources", label: "Resources", enabled: true },
+    { href: "/coffee", label: "Coffee Map", enabled: true },
     { href: "/contact", label: "Contact", enabled: true },
   ].filter((link) => link.enabled);
 

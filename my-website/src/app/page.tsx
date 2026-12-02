@@ -1,5 +1,6 @@
 /** Main Imports */
 import React from "react";
+import Link from "next/link";
 
 /** Components */
 import RightNavBar from "@/components/RightNavBar";
@@ -24,7 +25,13 @@ export default function Home() {
 
           <div className="mt-24 space-y-8">
             <p className="text-base text-[#212121] font-light leading-relaxed tracking-wide">
-              Interests: Longevity, Neurotech, AI, Insurance
+              Interests: Longevity, Neurotech, AI, Insurance,{" "}
+              <Link
+                href="/coffee"
+                className="border-b border-[#212121]/20 hover:border-[#212121] transition-colors"
+              >
+                Espresso
+              </Link>
             </p>
             <p className="text-base text-[#212121] font-light leading-relaxed tracking-wide">
               I&apos;m Co-Founder at{" "}
