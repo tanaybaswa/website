@@ -1,5 +1,5 @@
 export type CoffeeSpot = {
-  /** Name of the cafe or roaster */
+  /** Name of the coffee shop */
   name: string;
   /** e.g. "North Beach"; also tells apart two branches in one city */
   neighborhood?: string;
@@ -11,20 +11,22 @@ export type CoffeeSpot = {
    */
   lat: number;
   lng: number;
-  /** When I first had coffee here, if I remember */
+  /** When I started going here, if I remember */
   year?: number;
   month?: number;
-  /** What I ordered, e.g. "Espresso" or "Cortado" */
+  /** What I usually order, e.g. "Espresso" or "Cortado" */
   order?: string;
-  /** A line to remember it by */
+  /** A line to remember it by: the regulars, the baristas, what I went there for */
   note?: string;
-  /** The cafe's website or a maps link */
+  /** The shop's website or a maps link */
   url?: string;
 };
 
 /**
- * Every place I've had good coffee and enjoyed it. Order doesn't matter;
- * the page groups spots by city, with dated ones first, newest first.
+ * The coffee shops I've been lucky to call home: the ones I keep going back
+ * to, to work, meet people, relax, or just drink coffee. Not a best-of list.
+ * Order doesn't matter; the page groups spots by city, with dated ones first,
+ * newest first.
  */
 export const coffeeSpots: CoffeeSpot[] = [
   // San Francisco
