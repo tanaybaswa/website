@@ -63,12 +63,16 @@ export default function CoffeeMap({ spots, selectedId, onSelect }: Props) {
           new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href,
         );
 
+        // With a mouse, the wheel zooms the map like Google Maps. On phones the map
+        // fills the screen, so one finger keeps scrolling the page and two fingers
+        // move the map; otherwise there'd be no way to scroll past it.
+        const touchScreen = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
         map = new maplibre.Map({
           container: containerRef.current,
           style: STYLE_URL,
           ...WORLD,
-          // Page scroll stays page scroll; ctrl/cmd + scroll or two fingers zoom the map.
-          cooperativeGestures: true,
+          cooperativeGestures: touchScreen,
           dragRotate: false,
           pitchWithRotate: false,
           attributionControl: { compact: true },
