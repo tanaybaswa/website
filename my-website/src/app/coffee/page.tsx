@@ -32,12 +32,13 @@ export default function Coffee() {
               The coffee shops I&apos;ve been lucky to call home
             </p>
             <p className="max-w-2xl pt-6 text-base text-[#212121] font-light leading-relaxed tracking-wide">
-              Everywhere I go, I end up at a coffee shop: to work, to meet
-              people, to relax, to drink coffee. These aren&apos;t the best
-              coffee shops in the world. They&apos;re the ones I keep going back
-              to, where I see the same faces, characters, and baristas again and
-              again, until it feels like I&apos;m a regular at all of them at
-              once. Yes, even the Starbucks.
+              I frequent these coffee shops.
+              <br />
+              Each has its own cast of characters.
+              <br />
+              You recognize them. They recognize you. And very little needs to be said.
+              <br />
+              Some even serve great coffee.
             </p>
             {spots.length > 0 && (
               <p className="pt-2 text-sm text-[#212121]/50 font-light tracking-wide">
