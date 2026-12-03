@@ -28,10 +28,7 @@ export default function Coffee() {
             <h1 className={`text-4xl sm:text-5xl font-medium tracking-tight ${GeistPixelLine.className} leading-tight text-[#212121]`}>
               Coffee Map
             </h1>
-            <p className={`text-base sm:text-lg text-[#212121]/70 font-light tracking-wide ${inter.className}`}>
-              The coffee shops I&apos;ve been lucky to call home
-            </p>
-            <p className="max-w-2xl pt-6 text-base text-[#212121] font-light leading-relaxed tracking-wide">
+            <p className="max-w-2xl pt-4 text-base text-[#212121] font-light leading-relaxed tracking-wide">
               I frequent these coffee shops.
               <br />
               Each has its own cast of characters.
